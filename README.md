@@ -4,12 +4,12 @@ This repository provides a guide for setting up a Virtual Private Server (VPS) o
 
 ---
 
-## ⚠️ IMPORTANT: Ethical Use Only ⚠️
+## IMPORTANT: Ethical Use Only 
 
 The tools and techniques described in this guide can be used for malicious purposes if not handled ethically and legally.
 
 * **ALWAYS obtain explicit, written authorization** from the target organization before conducting any penetration testing activities.
-* **COMPLY with all applicable laws and regulations** in your jurisdiction and the target's jurisdiction.
+* COMPLY with all applicable laws and regulations in your jurisdiction and the target's jurisdiction.
 * This guide and associated materials are for educational purposes. You are solely responsible for your actions.
 
 ---
@@ -25,9 +25,9 @@ The primary goal of this setup is to create a controlled environment for conduct
 ## Key Components
 
 * **VPS Provider:** Linode (guide focuses on this, but principles apply to other VPS providers)
-* **Domain Name:** A custom domain (e.g., `phishingsite.com` used as a placeholder)
-* **Primary Tool:** Social Engineering Toolkit (SET)
-* **Operating System:** Ubuntu/Debian or Kali Linux (recommended)
+* Domain Name: A custom domain (e.g., `phishingsite.com` used as a placeholder)
+* Primary Tool: Social Engineering Toolkit (SET)
+* Operating System: Ubuntu/Debian or Kali Linux (recommended)
 
 ---
 
