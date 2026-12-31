@@ -19,14 +19,14 @@
     * Log in to your Linode Cloud Manager.
     * Click on "Create" and select "Linode."
     * **Choose a Distribution:**
-        * **Option A (Recommended for ease with SET):** Kali Linux. Kali comes with SET and many other penetration testing tools pre-installed. If available as an image, this can save you setup time.
+        * Option A (Recommended for ease with SET): Kali Linux. Kali comes with SET and many other penetration testing tools pre-installed. If available as an image, this can save you setup time.
         * **Option B (More manual but flexible):** A common Linux distribution like Ubuntu 22.04 LTS or Debian 11/12. You'll need to install SET manually. This guide will include steps for this. For this write-up, let's assume you choose **Ubuntu 22.04 LTS**.
     * **Region:** Select a region geographically close to you or your target for lower latency.
-    * **Linode Plan:** Choose a plan based on your needs. For basic SET campaigns, a small shared CPU instance (e.g., Nanode 1GB or Linode 2GB) is often sufficient to start. You can resize later if needed.
+    * Linode Plan: Choose a plan based on your needs. For basic SET campaigns, a small shared CPU instance (e.g., Nanode 1GB or Linode 2GB) is often sufficient to start. You can resize later if needed.
     * **Label:** Give your Linode a descriptive label (e.g., `set-vps`).
-    * **Root Password:** Set a strong root password. You will use this to log in initially.
-    * **SSH Keys (Recommended):** Add your SSH public key for more secure, passwordless login.
-    * **Add-ons:** You can skip most add-ons for now, like backups, unless you have specific needs (though backups are good practice for any server).
+    * Root Password: Set a strong root password. You will use this to log in initially.
+    * SSH Keys (Recommended): Add your SSH public key for more secure, passwordless login.
+    * Add-ons: You can skip most add-ons for now, like backups, unless you have specific needs (though backups are good practice for any server).
     * Click "Create Linode." Wait for it to provision and boot up.
 
 2.  **Access Your Linode:**
@@ -43,7 +43,7 @@
         ```bash
         sudo apt update && sudo apt upgrade -y
         ```
-    * **Create a Non-Root User (Recommended):**
+    * Create a Non-Root User (Recommended):
         ```bash
         sudo adduser yourusername
         sudo usermod -aG sudo yourusername
@@ -63,7 +63,7 @@
           
             > **Caution:** Ensure you can log in as `yourusername` with sudo privileges *before* disabling root login.
             > 
-    * **Configure Firewall (UFW - Uncomplicated Firewall):**
+    * Configure Firewall (UFW - Uncomplicated Firewall):
         ```bash
         sudo ufw allow OpenSSH
         sudo ufw allow http  # Port 80
@@ -81,12 +81,12 @@
 2.  **Navigate to DNS Management:** Find the DNS management section for your domain.
 3.  **Create an 'A' Record:**
     * You need to point your domain (`phishingsite.com`) and potentially a subdomain (like `www.phishingsite.com`) to your Linode's IP address.
-    * **Record Type:** A
-    * **Host/Name:**
+    * Record Type: A
+    * Host/Name:
         * For `phishingsite.com`: Enter `@` or leave it blank (depends on the registrar).
         * For `www.phishingsite.com`: Enter `www`.
-    * **Value/Points to:** Enter `YOUR_LINODE_IP_ADDRESS`.
-    * **TTL (Time To Live):** You can usually leave this at the default (e.g., 1 hour or automatic).
+    * Value/Points to: Enter `YOUR_LINODE_IP_ADDRESS`.
+    * TTL (Time To Live): You can usually leave this at the default (e.g., 1 hour or automatic).
     * Save the record(s).
 
     *Example A Records:*
@@ -150,8 +150,8 @@ This is a simplified example. SET has many modules and options.
     * Then choose `2) Site Cloner`. (You could also use `1) Web Templates` for pre-built pages).
 
 3.  **Configure the Attack:**
-    * **IP address for the POST back in Harvester/Tabnabbing:** This should be your Linode's IP address (or `phishingsite.com` if SET resolves it correctly internally, but IP is safer here). Enter `YOUR_LINODE_IP_ADDRESS`.
-    * **Enter the URL to clone:** Enter the full URL of the legitimate website you have *permission* to clone for your test (e.g., `https://example-target-login.com`).
+    * IP address for the POST back in Harvester/Tabnabbing: This should be your Linode's IP address (or `phishingsite.com` if SET resolves it correctly internally, but IP is safer here). Enter `YOUR_LINODE_IP_ADDRESS`.
+    * Enter the URL to clone: Enter the full URL of the legitimate website you have *permission* to clone for your test (e.g., `https://example-target-login.com`).
     * SET will then ask if you want to start the SET web server or use Apache.
         * If you choose SET's web server (often default), it will typically run on port 80.
         * If you have Apache running and configured it, you might choose that. For simplicity with default SET behavior, let SET manage its web server.
@@ -168,7 +168,7 @@ This is a simplified example. SET has many modules and options.
 1.  **SSL/TLS Certificate (Highly Recommended):**
     * Most users are wary of HTTP sites, especially for logins. A phishing site without HTTPS (no padlock) is much less believable.
     * You can get a free SSL/TLS certificate from Let's Encrypt.
-    * **Using Certbot with Apache/Nginx:** If you decide to use Apache or Nginx as your primary web server (instead of or in conjunction with SET's built-in server), Certbot makes this easy:
+    * Using Certbot with Apache/Nginx: If you decide to use Apache or Nginx as your primary web server (instead of or in conjunction with SET's built-in server), Certbot makes this easy:
         ```bash
         # For Apache
         sudo apt install certbot python3-certbot-apache
